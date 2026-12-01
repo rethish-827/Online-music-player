@@ -1,80 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rethi WEB PLAYER</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <title>Rethi Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="bg-glow"></div>
-
-    <div class="app-container">
+    <div class="app-shell">
         <aside class="sidebar">
-            <div class="brand">
-                <h1>RETHI<span>.</span></h1>
-                <p>PREMIUM PLAYER</p>
-            </div>
+            <a class="brand" href="#" aria-label="Rethi home">
+                <span class="brand-mark">R</span>
+                <span>Rethi</span>
+            </a>
 
-            <nav class="nav-menu">
-                <div class="section-title">YOUR LIBRARY</div>
+            <nav class="library" aria-label="Music library">
+                <div class="section-heading">
+                    <span>Your music</span>
+                    <span id="track-count">0 tracks</span>
+                </div>
                 <ul id="song-list">
-                    <li class="status">☁ Syncing...</li>
+                    <li class="status"><span class="spinner"></span> Syncing</li>
                 </ul>
             </nav>
+
+            <div class="profile">
+                <div class="profile-avatar">R</div>
+                <div>
+                    <strong>Rethish</strong>
+                    <span>Personal library</span>
+                </div>
+            </div>
         </aside>
 
         <main class="main-content">
-            <header class="header">
-                <div class="welcome">
-                    <h2>Welcome back, Rethish</h2>
-                    <p>What's the vibe today?</p>
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Personal radio</p>
+                    <h2>Good to see you</h2>
                 </div>
+                <button class="icon-button" type="button" aria-label="More options">
+                    <span class="material-icons-round">more_horiz</span>
+                </button>
             </header>
 
-            <div class="player-hero">
-                <div class="vinyl-wrapper">
-                    <div class="vinyl">
-                        <img src="https://via.placeholder.com/300/121212/1db954?text=Rethi" id="player-art-disk">
+            <section class="now-playing" aria-live="polite">
+                <div class="cover-stage">
+                    <div class="cover-art">
+                        <div class="cover-ring"></div>
+                        <span class="cover-label">R</span>
                     </div>
                 </div>
 
-                <div class="now-playing">
-                    <span class="badge">NOW PLAYING</span>
-                    <h1 id="current-song-title">Welcome</h1>
-                    <p id="player-artist">Rethi WEB PLAYER</p>
+                <div class="track-details">
+                    <span class="now-label"><span></span> Now playing</span>
+                    <h1 id="current-song-title">Choose a song</h1>
+                    <p id="player-artist">Rethi library</p>
+
+                    <div class="track-meta">
+                        <span id="track-position">Track 0 of 0</span>
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+
+                    <input type="range" id="progress-bar" value="0" max="100" aria-label="Playback position">
                 </div>
-            </div>
+            </section>
         </main>
 
         <footer class="player-bar">
-            <div class="progress-container">
-                <input type="range" id="progress-bar" value="0" max="100">
+            <div class="player-track">
+                <div class="mini-cover">R</div>
+                <div>
+                    <strong id="bar-song-title">No track selected</strong>
+                    <span id="bar-artist">Rethi library</span>
+                </div>
             </div>
 
-            <div class="controls-inner">
-                <button id="prev-btn" class="nav-btn">
-                    <span class="material-icons">skip_previous</span>
+            <div class="controls">
+                <button id="prev-btn" class="icon-button" type="button" aria-label="Previous track">
+                    <span class="material-icons-round">skip_previous</span>
                 </button>
-
-                <button id="play-pause" class="play-master">
-                    <span class="material-icons" id="play-icon">play_arrow</span>
+                <button id="play-pause" class="play-button" type="button" aria-label="Play">
+                    <span class="material-icons-round" id="play-icon">play_arrow</span>
                 </button>
-
-                <button id="next-btn" class="nav-btn">
-                    <span class="material-icons">skip_next</span>
+                <button id="next-btn" class="icon-button" type="button" aria-label="Next track">
+                    <span class="material-icons-round">skip_next</span>
                 </button>
             </div>
+
+            <button class="icon-button volume-button" type="button" aria-label="Volume">
+                <span class="material-icons-round">volume_up</span>
+            </button>
         </footer>
     </div>
 
     <audio id="main-player"></audio>
     <script src="script.js"></script>
 </body>
-
 </html>

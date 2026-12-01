@@ -20,6 +20,18 @@ const nextBtn = document.getElementById("next-btn");
 
 const prevBtn = document.getElementById("prev-btn");
 
+const trackCount = document.getElementById("track-count");
+
+const trackPosition = document.getElementById("track-position");
+
+const barTitle = document.getElementById("bar-song-title");
+
+const barArtist = document.getElementById("bar-artist");
+
+const currentTimeLabel = document.getElementById("current-time");
+
+const durationLabel = document.getElementById("duration");
+
 
 
 let songs = [];
@@ -44,11 +56,35 @@ function getSongName(fileName) {
 
 
 
+function formatTime(seconds) {
+
+  if (!Number.isFinite(seconds)) {
+
+    return "0:00";
+
+  }
+
+
+
+  const minutes = Math.floor(seconds / 60);
+
+  const remainingSeconds = Math.floor(seconds % 60);
+
+  return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+
+}
+
+
+
 function setPlayingState(isPlaying) {
 
-  playBtn.textContent = isPlaying ? "Pause" : "Play";
+  const icon = document.getElementById("play-icon");
 
-  document.body.classList.toggle("paused", !isPlaying);
+  icon.textContent = isPlaying ? "pause" : "play_arrow";
+
+  playBtn.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+
+  document.body.classList.toggle("is-playing", isPlaying);
 
 }
 
@@ -107,6 +143,8 @@ async function loadSongs() {
 
 
     songList.innerHTML = "";
+
+    trackCount.textContent = `${songs.length} ${songs.length === 1 ? "track" : "tracks"}`;
 
 
 
@@ -168,11 +206,23 @@ function playSong(index) {
 
   player.src = `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media&key=${API_KEY}`;
 
-  title.textContent = getSongName(file.name);
+  const songName = getSongName(file.name);
+
+  title.textContent = songName;
 
   artist.textContent = "Google Drive";
 
+  barTitle.textContent = songName;
+
+  barArtist.textContent = "Google Drive";
+
+  trackPosition.textContent = `Track ${index + 1} of ${songs.length}`;
+
   progress.value = 0;
+
+  currentTimeLabel.textContent = "0:00";
+
+  durationLabel.textContent = "0:00";
 
 
 
@@ -283,6 +333,10 @@ player.addEventListener("timeupdate", () => {
 
 
   progress.value = (player.currentTime / player.duration) * 100;
+
+  currentTimeLabel.textContent = formatTime(player.currentTime);
+
+  durationLabel.textContent = formatTime(player.duration);
 
 });
 
